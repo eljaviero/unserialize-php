@@ -93,6 +93,60 @@ textarea {
   color: #b91c1c;
 }
 
+.copy-control {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.copy-control:hover {
+  color: var(--text);
+}
+
+.copy-control:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.copy-notice {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  max-width: min(380px, calc(100vw - 40px));
+  padding: 11px 14px;
+  border-radius: 7px;
+  background: var(--text);
+  color: #fff;
+  box-shadow: 0 12px 30px rgb(20 32 38 / 24%);
+  font-size: 13px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.copy-notice.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.copy-notice.is-error {
+  background: #b91c1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copy-notice {
+    transition: none;
+  }
+}
+
 .tree-view {
   border: 1px solid var(--border);
   border-radius: 0.6rem;
