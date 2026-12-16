@@ -651,7 +651,7 @@ function handleApplyEditor() {
   }
 }
 
-function handleFormatJson() {
+function formatEditorJson(compact) {
   const raw = $jsonEditor.val().trim();
   if (!raw) {
     return;
@@ -659,10 +659,10 @@ function handleFormatJson() {
 
   try {
     const parsed = JSON.parse(raw);
-    $jsonEditor.val(JSON.stringify(parsed, null, 2));
-    setStatus("JSON reformateado.", "success");
+    $jsonEditor.val(JSON.stringify(parsed, null, compact ? 0 : 2));
+    setStatus(compact ? "JSON minimizado." : "JSON reformateado.", "success");
   } catch (error) {
-    setStatus(`No se pudo reformatear: ${error.message}`, "error");
+    setStatus(`JSON inválido: ${error.message}`, "error");
   }
 }
 
@@ -677,7 +677,8 @@ function clearAll() {
 function bindEvents() {
   $("#parse-input").on("click", handleParse);
   $("#apply-editor").on("click", handleApplyEditor);
-  $("#format-json").on("click", handleFormatJson);
+  $("#format-json").on("click", () => formatEditorJson(false));
+  $("#minify-json").on("click", () => formatEditorJson(true));
   $("#clear-all").on("click", clearAll);
 
   $("#load-file").on("click", () => {
