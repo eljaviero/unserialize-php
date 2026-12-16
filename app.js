@@ -674,12 +674,38 @@ function clearAll() {
   setStatus("Contenido borrado.", "success");
 }
 
+let copyNoticeTimer;
+
+function showCopyNotice(message, isError = false) {
+  const $notice = $("#copy-notice");
+  clearTimeout(copyNoticeTimer);
+  $notice.text(message).toggleClass("is-error", isError).addClass("is-visible");
+  copyNoticeTimer = setTimeout(() => $notice.removeClass("is-visible").text(""), 3000);
+}
+
+async function copyTextarea(textarea, successMessage) {
+  if (!textarea.value) {
+    showCopyNotice("No hay contenido para copiar.", true);
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(textarea.value);
+    showCopyNotice(successMessage);
+  } catch {
+    showCopyNotice("No se pudo copiar al portapapeles.", true);
+  }
+}
+
 function bindEvents() {
   $("#parse-input").on("click", handleParse);
   $("#apply-editor").on("click", handleApplyEditor);
   $("#format-json").on("click", () => formatEditorJson(false));
   $("#minify-json").on("click", () => formatEditorJson(true));
   $("#clear-all").on("click", clearAll);
+  $("[data-copy]").on("click", function () {
+    copyTextarea($("#" + this.dataset.copy)[0], this.dataset.copyMessage);
+  });
 
   $("#load-file").on("click", () => {
     $("#file-input").trigger("click");
